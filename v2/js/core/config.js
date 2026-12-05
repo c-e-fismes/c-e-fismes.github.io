@@ -34,7 +34,6 @@ export const CONFIG = Object.freeze({
         email: 'cercle.echecs.fismes@gmail.com',
         telephone: '06 27 15 02 51',
         adresse: 'Route nationale (ancien camping), 51170 Fismes',
-        adherentsDepuisCreation: '419',
         facebook: '',
         /* Le club n'a pas encore de compte : on affiche celui de la Ligue Grand Est. */
         instagram: 'https://www.instagram.com/grandestechecs/',

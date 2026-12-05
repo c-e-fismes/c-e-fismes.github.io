@@ -33,9 +33,9 @@ function fold(line) {
     return parts.join('\r\n ');
 }
 
-export const slugify = (text) => normalizeText(text).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'evenement';
+const slugify = (text) => normalizeText(text).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'evenement';
 
-export function buildIcs(event, now = Date.now()) {
+function buildIcs(event, now = Date.now()) {
     const description = [
         event.cadence && `Cadence : ${event.cadence}`,
         event.rondes && `Nombre de rondes : ${event.rondes}`,

@@ -37,6 +37,6 @@ export const listerDocuments = () => charger('documents');
 
 /* Constructions d'URL uniquement : aucun appel réseau ici. */
 export const imageUrl = (id, size = '') => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}${size ? '=w' + size : ''}`;
-export const thumbSize = () => (window.innerWidth <= 768 ? 200 : 400);
+const thumbSize = () => (window.innerWidth <= 768 ? 200 : 400);
 export const thumbUrl = (id) => imageUrl(id, `${thumbSize()}-h${thumbSize()}-c`);
 export const fileViewUrl = (id) => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view?usp=sharing`;

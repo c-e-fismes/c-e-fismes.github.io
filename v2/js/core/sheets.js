@@ -14,7 +14,7 @@ function buildUrl(sheetId, { sheet, headers } = {}, tqx = 'out:json') {
 }
 
 /* La réponse Google est un appel de fonction enveloppant du JSON : setResponse({...}); on en extrait le JSON. */
-export function parseGviz(text) {
+function parseGviz(text) {
     const start = text.indexOf('(');
     const end = text.lastIndexOf(')');
     if (start < 0 || end <= start) throw new Error('Réponse Google Sheets invalide');

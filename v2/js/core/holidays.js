@@ -18,7 +18,7 @@ function easter(year) {
 const cache = new Map();
 
 /* Table { 'AAAA-MM-JJ' => nom } des jours fériés d'une année */
-export function holidaysOf(year) {
+function holidaysOf(year) {
     if (cache.has(year)) return cache.get(year);
     const map = new Map();
     const fixed = [[1, 1, "Jour de l'An"], [5, 1, 'Fête du Travail'], [5, 8, 'Victoire 1945'], [7, 14, 'Fête nationale'], [8, 15, 'Assomption'], [11, 1, 'Toussaint'], [11, 11, 'Armistice 1918'], [12, 25, 'Noël']];

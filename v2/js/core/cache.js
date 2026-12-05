@@ -8,8 +8,6 @@ import { CONFIG } from './config.js';
 import { safeStorage } from './utils.js';
 
 const PREFIX = 'cce:';
-/* Préférences utilisateur à conserver : elles ne suivent pas le format des entrées de cache. */
-const PRESERVED = new Set([PREFIX + 'theme']);
 
 export const cache = {
     read(key) {
@@ -28,7 +26,6 @@ export const cache = {
     /* Supprime les entrées d'anciennes versions du site (ancien format "cache_*" inclus). */
     purgeObsolete() {
         for (const key of safeStorage.keys()) {
-            if (PRESERVED.has(key)) continue;
             if (key.startsWith('cache_') || key === 'cce_app_version' || key === 'cce_vacation_mode') {
                 safeStorage.removeItem(key);
             } else if (key.startsWith(PREFIX)) {
