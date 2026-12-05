@@ -29,7 +29,7 @@ export function openLightbox(list, startIndex = 0, altList = []) {
     openModal('lightbox');
 }
 
-export function changeLightboxImage(direction) {
+function changeLightboxImage(direction) {
     if (urls.length <= 1) return;
     index = (index + direction + urls.length) % urls.length;
     show();

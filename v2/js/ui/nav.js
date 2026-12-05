@@ -16,7 +16,7 @@ const closeMenu = () => {
     $('#menuToggle')?.setAttribute('aria-expanded', 'false');
 };
 
-export function showSection(id, { updateHash = true, focus = true } = {}) {
+export function showSection(id, { updateHash = true, focus = true, scroll = true } = {}) {
     const target = document.getElementById(id);
     if (!target || !target.classList.contains('section')) return false;
 
@@ -31,10 +31,13 @@ export function showSection(id, { updateHash = true, focus = true } = {}) {
 
     if (updateHash && location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
 
-    /* Si la barre du haut est "collée", remonter au début du contenu. */
-    const bar = $('.topbar');
-    const top = $('.container').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
-    if (window.scrollY > top) window.scrollTo({ top: Math.max(top, 0), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    /* Si la barre du haut est "collée", remonter au début du contenu.
+       Désactivé pour un lien vers une sous-ancre (voir fromHash). */
+    if (scroll) {
+        const bar = $('.topbar');
+        const top = $('.container').getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
+        if (window.scrollY > top) window.scrollTo({ top: Math.max(top, 0), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
 
     if (focus) target.focus({ preventScroll: true });
 
@@ -68,13 +71,50 @@ export function initNav() {
         if (link) {
             event.preventDefault();
             const [id, anchor] = link.dataset.goto.split('#');
-            showSection(id);
-            if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' }));
+            const cible = anchor ? document.getElementById(anchor) : null;
+            showSection(id, { scroll: !cible });
+            if (cible) revealAnchor(cible);
         }
     });
 
     /* Une ancre peut viser une sous-partie (#planning, #galerie) : on ouvre
-       alors la rubrique parent avant de faire défiler jusqu'à l'ancre. */
+       la rubrique parent, puis on place l'ancre sous la barre du haut en
+       corrigeant une fois le contenu différé chargé. Annulé si le visiteur agit. */
+    const revealAnchor = (element) => {
+        if (!element) return;
+        const types = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+        let cancelled = false;
+        let observer = null;
+        let timer = 0;
+        const stop = () => {
+            cancelled = true;
+            observer?.disconnect();
+            observer = null;
+            clearTimeout(timer);
+            types.forEach((type) => window.removeEventListener(type, stop));
+        };
+        const align = (behavior) => {
+            if (!cancelled && element.isConnected) element.scrollIntoView({ behavior, block: 'start' });
+        };
+        types.forEach((type) => window.addEventListener(type, stop, { once: true, passive: true }));
+        align(prefersReducedMotion() ? 'auto' : 'smooth');
+
+        /* Les photos et le planning arrivent après coup et déplacent l'ancre : on la replace
+           tant que la page change de hauteur, pendant 3 s au plus, et on s'arrête dès que
+           le visiteur fait défiler la page lui-même. */
+        let lastHeight = document.documentElement.scrollHeight;
+        if ('ResizeObserver' in window) {
+            observer = new ResizeObserver(() => {
+                const height = document.documentElement.scrollHeight;
+                if (height === lastHeight) return;
+                lastHeight = height;
+                align('auto');
+            });
+            observer.observe(document.body);
+        }
+        timer = setTimeout(stop, 3000);
+    };
+
     const fromHash = () => {
         let raw = '';
         try { raw = decodeURIComponent(location.hash.slice(1)); }
@@ -85,23 +125,13 @@ export function initNav() {
         if (!element) return false;
         const section = element.classList.contains('section') ? element : element.closest('.section');
         if (!section) return false;
-        const ouvert = showSection(section.id, { updateHash: false, focus: false });
-        if (ouvert && element !== section) {
-            requestAnimationFrame(() => element.scrollIntoView({
-                behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start'
-            }));
-        }
+        const isSection = element === section;
+        const ouvert = showSection(section.id, { updateHash: false, focus: false, scroll: isSection });
+        if (ouvert && !isSection) revealAnchor(element);
         return ouvert;
     };
     window.addEventListener('popstate', () => { if (!fromHash()) showSection('accueil', { updateHash: false, focus: false }); });
     window.addEventListener('hashchange', fromHash);
 
-    if (fromHash()) {
-        /* Lien direct (#agenda...) : le navigateur fait défiler jusqu'à la section ; on revient en haut de page */
-        const toTop = () => window.scrollTo(0, 0);
-        toTop();
-        window.addEventListener('load', () => setTimeout(toTop, 0), { once: true });
-    } else {
-        showSection('accueil', { updateHash: false, focus: false });
-    }
+    if (!fromHash()) showSection('accueil', { updateHash: false, focus: false });
 }
