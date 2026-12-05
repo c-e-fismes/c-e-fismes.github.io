@@ -4,7 +4,7 @@
    Chargement différé  : galerie, gazettes et documents (à la 1re ouverture de "Vie du Club").
    ================================================================ */
 import { CONFIG } from './core/config.js';
-import { $, $$, icon, on, safeUrl } from './core/utils.js';
+import { $, $$, on, safeUrl } from './core/utils.js';
 import { cache } from './core/cache.js';
 import { initModals } from './ui/modal.js';
 import { initLightbox } from './ui/lightbox.js';
@@ -17,7 +17,6 @@ import { initPuzzle } from './features/puzzle.js';
 import { initContact } from './features/contact.js';
 import { initHome, refreshHomeEvents } from './features/home.js';
 import { loadParametres } from './core/parametres.js';
-import { initTheme } from './ui/theme.js';
 import { initLazyLoad } from './core/lazyload.js';
 
 /* Isole chaque module : une erreur locale ne bloque pas le reste du site. */
@@ -32,131 +31,19 @@ function safeInit(label, fn) {
     }
 }
 
-/* ---- Calendrier en panneau latéral (drawer) sur petits écrans (option 2 retenue) ----
-   L'habillage du tiroir est créé ici (HTML + CSS), sans toucher à calendar.js. */
-function injectCalendarDrawerStyles() {
-    if ($('#calendarDrawerStyles')) return;
-    const style = document.createElement('style');
-    style.id = 'calendarDrawerStyles';
-    style.textContent = `
-        .calendar-drawer-tab, .calendar-drawer-overlay, .calendar-drawer-close { display: none; }
-        @media (max-width: 850px) {
-            /* Sans cela, le transform laissé par l'animation de .section.active sert de repère
-               au position:fixed du panneau (il suivrait alors le scroll de la page). */
-            #agenda.section.active { animation: none; opacity: 1; transform: none; }
-            .calendar-drawer-overlay { display: block; }
-            .calendar-drawer-tab {
-                position: fixed;
-                right: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 1400;
-                display: none;
-                align-items: center;
-                gap: 0.35rem;
-                padding: 0.75rem 0.4rem;
-                border: 0;
-                border-radius: 12px 0 0 12px;
-                background: var(--accent);
-                color: var(--on-accent);
-                font: inherit;
-                font-size: 0.85rem;
-                font-weight: 700;
-                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-                cursor: pointer;
-            }
-            .calendar-drawer-tab.is-available { display: flex; }
-            .calendar-drawer-tab .icon { width: 18px; height: 18px; }
-            .calendar-drawer-tab .tab-label { writing-mode: vertical-rl; transform: rotate(180deg); }
-            .calendar-drawer-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-            .calendar-drawer-overlay {
-                position: fixed;
-                inset: 0;
-                z-index: 1500;
-                background: rgba(15, 27, 51, 0.55);
-                opacity: 0;
-                visibility: hidden;
-                transition: opacity 0.25s ease, visibility 0s linear 0.25s;
-            }
-            .calendar-drawer-overlay.is-open { opacity: 1; visibility: visible; transition: opacity 0.25s ease, visibility 0s; }
-
-            .calendar-card-sidebar.is-drawer {
-                display: block;
-                position: fixed;
-                top: 50%;
-                right: 0;
-                z-index: 1600;
-                width: min(360px, 88vw);
-                max-width: 88vw;
-                max-height: calc(100vh - 2rem);
-                padding: 1rem;
-                overflow-y: auto;
-                border-top: 3px solid var(--accent);
-                box-shadow: -8px 0 28px rgba(0, 0, 0, 0.3);
-                transform: translate(102%, -50%);
-                visibility: hidden;
-                transition: transform 0.28s ease, visibility 0s linear 0.28s;
-            }
-            .calendar-card-sidebar.is-drawer.is-open {
-                transform: translate(0, -50%); visibility: visible;
-                transition: transform 0.28s ease, visibility 0s;
-            }
-
-            .calendar-drawer-close {
-                position: sticky;
-                top: 0;
-                float: right;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                width: 44px; height: 44px;
-                margin: -0.6rem -0.6rem 0 0;
-                background: none; border: 0; border-radius: 50%;
-                color: var(--text); font-size: 1.6rem; line-height: 1; cursor: pointer;
-            }
-            .calendar-drawer-close:hover { background: var(--surface-2); }
-            .calendar-drawer-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-            .calendar-card-sidebar .calendar-header { clear: both; }
-            body.calendar-drawer-open { overflow: hidden; }
-        }
-    `;
-    document.head.append(style);
-}
-
+/* ---- Calendrier en panneau latéral (drawer) sur petits écrans ----
+   Le balisage (#calendarDrawerTab, #calendarDrawerOverlay, #calendarDrawerClose)
+   et son style vivent dans index.html et style.css ; ce module ne gère que l'état. */
 function initCalendarDrawer() {
     const card = $('#calendarCard');
-    if (!card || $('#calendarDrawerTab')) return;
+    const tab = $('#calendarDrawerTab');
+    const overlay = $('#calendarDrawerOverlay');
+    const closeButton = $('#calendarDrawerClose');
+    if (!card || !tab || !overlay || !closeButton || card.dataset.drawerReady === '1') return;
 
-    injectCalendarDrawerStyles();
+    card.dataset.drawerReady = '1';
     card.classList.add('is-drawer');
     card.tabIndex = -1; /* rend la carte focusable sans toucher au HTML */
-
-    const closeButton = document.createElement('button');
-    closeButton.type = 'button';
-    closeButton.className = 'calendar-drawer-close';
-    closeButton.setAttribute('aria-label', 'Fermer le calendrier');
-    closeButton.textContent = '×';
-    card.prepend(closeButton);
-
-    const overlay = document.createElement('div');
-    overlay.id = 'calendarDrawerOverlay';
-    overlay.className = 'calendar-drawer-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.append(overlay); /* hors de la section animée */
-
-    const tab = document.createElement('button');
-    tab.type = 'button';
-    tab.id = 'calendarDrawerTab';
-    tab.className = 'calendar-drawer-tab';
-    tab.setAttribute('aria-label', 'Ouvrir le calendrier');
-    tab.setAttribute('aria-controls', 'calendarCard');
-    tab.setAttribute('aria-expanded', 'false');
-    const label = document.createElement('span');
-    label.className = 'tab-label';
-    label.textContent = 'Calendrier';
-    tab.append(icon('calendar'), label);
-    document.body.append(tab);
 
     const isOpen = () => card.classList.contains('is-open');
 
@@ -214,10 +101,7 @@ function initCalendarDrawer() {
         if (window.matchMedia('(max-width: 850px)').matches && isOpen()) setOpen(false);
         const reposition = () => {
             const target = $(`#eventsGrid .event-card[data-date="${event.detail.iso}"]`);
-            if (!target) return;
-            const barHeight = $('.topbar')?.getBoundingClientRect().height || 0;
-            const top = window.scrollY + target.getBoundingClientRect().top - barHeight - 8;
-            window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+            target?.scrollIntoView({ block: 'start', behavior: 'auto' });
         };
         requestAnimationFrame(() => {
             reposition();
@@ -281,7 +165,6 @@ function boot() {
     cache.purgeObsolete();
     $('#currentYear').textContent = new Date().getFullYear();
 
-    safeInit('thème', initTheme);
     safeInit('modales', initModals);
     safeInit('lightbox', initLightbox);
     safeInit('images', initImageFallbacks);
