@@ -100,7 +100,7 @@ export function getSessionTriplet(now = Date.now()) {
 }
 
 /* Séance en cours ("live") ou prochaine séance réellement tenue ; null en mode vacances ou sans données */
-export function getNextSession() {
+function getNextSession() {
     if (vacation) return null;
     const triplet = getSessionTriplet();
     return triplet ? { index: triplet.current.index, status: triplet.current.status, item: triplet.current.item } : null;

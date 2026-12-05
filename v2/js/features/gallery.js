@@ -17,8 +17,15 @@ const activeList = () => (currentAlbum ? albumPhotos : rootItems);
 
 /* Nombre de colonnes réellement affichées par la grille CSS (2 lignes par page) */
 function columns() {
-    const count = getComputedStyle(grid()).gridTemplateColumns.split(' ').filter(Boolean).length;
-    return count > 0 ? count : 4;
+    const el = grid();
+    const tracks = getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean);
+    if (tracks.length && tracks.every((track) => /px$/.test(track))) return tracks.length;
+    /* Grille pas encore calculée (section masquée) : on déduit le nombre de colonnes
+       de la largeur disponible et du gabarit CSS (minmax(180px, 1fr), gap 1rem). */
+    const style = getComputedStyle(el);
+    const gap = parseFloat(style.columnGap) || 16;
+    const width = el.clientWidth || el.getBoundingClientRect().width || 0;
+    return Math.max(1, Math.floor((width + gap) / (180 + gap)));
 }
 
 /* Le service renvoie les photos avec le nom du sous-dossier dans "categorie" :
@@ -85,7 +92,7 @@ function renderPagination(total, perPage) {
 
 function render() {
     const list = activeList();
-    const perPage = columns() * 2;
+    const perPage = Math.max(columns() * 2, 4);
     page = Math.min(Math.max(page, 1), Math.max(Math.ceil(list.length / perPage), 1));
     const photosOnly = list.filter((item) => item.type === 'photo');
     const start = (page - 1) * perPage;
@@ -104,7 +111,7 @@ function setBackBar(visible, title = '') {
     $('#galleryAlbumTitle').textContent = title;
 }
 
-export async function loadGalleryRoot({ force = false } = {}) {
+async function loadGalleryRoot({ force = false } = {}) {
     currentAlbum = null;
     page = 1;
     setBackBar(false);
@@ -142,8 +149,25 @@ async function openAlbum(id, name) {
 
 export function initGallery() {
     $('#backToAlbumsBtn').addEventListener('click', () => { currentAlbum = null; page = 1; setBackBar(false); rootItems.length ? render() : loadGalleryRoot(); });
-    window.addEventListener('resize', debounce(() => {
-        if ($('#leclub').classList.contains('active') && activeList().length > 0) render();
-    }, 250));
+
+    /* La grille change de nombre de colonnes selon la largeur : on repagine en conséquence
+       (le ResizeObserver couvre aussi l'affichage de la section, le redimensionnement
+       de la fenêtre et la rotation d'un téléphone). */
+    let lastColumns = 0;
+    const syncColumns = () => {
+        if (!$('#leclub').classList.contains('active')) return;
+        const count = columns();
+        if (count === lastColumns) return;
+        lastColumns = count;
+        page = 1;
+        if (activeList().length) render();
+    };
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(debounce(() => {
+            if (grid().clientWidth > 0) syncColumns();
+        }, 150));
+        observer.observe(grid());
+    }
+    window.addEventListener('resize', debounce(syncColumns, 250));
     loadGalleryRoot();
 }

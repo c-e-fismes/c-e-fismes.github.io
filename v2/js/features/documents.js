@@ -124,7 +124,7 @@ function reveal() {
     $('#documentsCard').classList.add('is-rich');
 }
 
-export async function loadDocuments({ force = false } = {}) {
+async function loadDocuments({ force = false } = {}) {
     await loadWithCache('documents', fetchDocuments, {
         force,
         onData: (data) => { docs = data.docs; categories = data.categories; reveal(); renderSeasons(); render(); },

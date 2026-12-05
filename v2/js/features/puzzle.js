@@ -14,10 +14,10 @@ import { openModal } from '../ui/modal.js';
 const FR_TO_EN = { R: 'K', D: 'Q', T: 'R', F: 'B', C: 'N' };
 const EN_TO_FR = { K: 'R', Q: 'D', R: 'T', B: 'F', N: 'C' };
 
-export const stripSan = (san) => String(san).replace(/[+#!?]/g, '');
-export const toFrench = (san) => san.replace(/^[KQRBN]/, (p) => EN_TO_FR[p]).replace(/=([QRBN])/, (_, p) => `=${EN_TO_FR[p]}`);
+const stripSan = (san) => String(san).replace(/[+#!?]/g, '');
+const toFrench = (san) => san.replace(/^[KQRBN]/, (p) => EN_TO_FR[p]).replace(/=([QRBN])/, (_, p) => `=${EN_TO_FR[p]}`);
 
-export function frenchToEnglishSan(text) {
+function frenchToEnglishSan(text) {
     let san = text.trim().replace(/0/g, 'O');
     if (/^o-o(-o)?[+#]?$/i.test(san)) return san.toUpperCase();
     san = san.replace(/^[RDTFC]/, (p) => FR_TO_EN[p]);
@@ -26,7 +26,7 @@ export function frenchToEnglishSan(text) {
 }
 
 /* Extrait la liste des coups d'un PGN (sans en-têtes, numéros, commentaires ni résultat) */
-export function parseMovetext(pgn) {
+function parseMovetext(pgn) {
     return String(pgn || '')
         .replace(/\[[^\]]*\]/g, ' ').replace(/\{[^}]*\}/g, ' ').replace(/\([^)]*\)/g, ' ').replace(/\$\d+/g, ' ')
         .replace(/\d+\.(\.\.)?/g, ' ').replace(/(^|\s)(1-0|0-1|1\/2-1\/2|\*)(?=\s|$)/g, ' ')
