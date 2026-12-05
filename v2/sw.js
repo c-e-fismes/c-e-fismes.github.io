@@ -5,7 +5,7 @@
    - Images et bibliothèques : cache d'abord, rafraîchies en arrière-plan.
    - Google, Chess.com, Formspree... (autres domaines) : jamais interceptés.
    ================================================================ */
-const VERSION = 'v4'; /* À incrémenter à chaque mise en ligne (et CONFIG.APP_VERSION dans js/config.js si les données changent) */
+const VERSION = 'v10'; /* À incrémenter à chaque mise en ligne (et CONFIG.APP_VERSION dans js/core/config.js si les données changent) */
 const CACHE_NAME = `echecs-fismes-${VERSION}`;
 const NETWORK_TIMEOUT_MS = 4000;
 
@@ -39,7 +39,6 @@ const PRECACHE = [
     './js/features/puzzle.js',
     './js/ui/seo.js',
     './js/core/sheets.js',
-    './js/ui/theme.js',
     './js/core/utils.js',
     './assets/brand/logo-or.svg',
     './assets/brand/logo-or.png',

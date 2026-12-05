@@ -3,19 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#111827">
+    <meta name="theme-color" content="#0F1B33">
     <title>Cercle d'Échecs de Fismes - Site Officiel</title>
-    <link rel="canonical" href="https://c-e-fismes.github.io/v3/">
+    <link rel="canonical" href="https://c-e-fismes.github.io/v2/">
     <link rel="sitemap" type="application/xml" title="Plan du site" href="sitemap.xml">
     <meta name="description" content="Cercle d'Échecs de Fismes, club affilié à la FFE : planning des séances, calendrier des événements, classement des joueurs, galerie photos et contact.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com https://docs.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://docs.google.com https://script.google.com https://api.chess.com https://formspree.io; frame-src https://maps.google.com https://www.google.com; form-action 'self' https://formspree.io; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com; style-src 'self'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://docs.google.com https://script.google.com https://api.chess.com https://formspree.io; frame-src https://maps.google.com https://www.google.com; form-action 'self' https://formspree.io; upgrade-insecure-requests">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="Cercle d'Échecs de Fismes">
     <meta property="og:title" content="Cercle d'Échecs de Fismes - Site Officiel">
     <meta property="og:description" content="Passion, Stratégie et Convivialité : retrouvez le planning, les événements et les résultats du club.">
-    <meta property="og:url" content="https://c-e-fismes.github.io/v3/">
-    <meta property="og:image" content="https://c-e-fismes.github.io/v3/assets/brand/logo-or.png">
+    <meta property="og:url" content="https://c-e-fismes.github.io/v2/">
+    <meta property="og:image" content="https://c-e-fismes.github.io/v2/assets/brand/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo du Cercle d'Échecs de Fismes">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cercle d'Échecs de Fismes - Site Officiel">
+    <meta name="twitter:description" content="Passion, Stratégie et Convivialité : retrouvez le planning, les événements et les résultats du club.">
+    <meta name="twitter:image" content="https://c-e-fismes.github.io/v2/assets/brand/og-image.png">
 
     <!-- Marque la page comme "JavaScript actif" avant l'affichage (évite de voir toutes les sections un instant) -->
     <script src="js/core/init.js"></script>
@@ -30,21 +38,39 @@
     <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
     <link rel="manifest" href="assets/icons/site.webmanifest">
 
+    <!-- Données structurées (invisibles pour les visiteurs, lues par les moteurs de recherche) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "SportsClub",
-        "name": "Cercle d'Échecs de Fismes",
-        "sport": "Échecs",
-        "email": "cercle.echecs.fismes@gmail.com",
-        "telephone": "+33627150251",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Route nationale (ancien camping)",
-            "postalCode": "51170",
-            "addressLocality": "Fismes",
-            "addressCountry": "FR"
-        }
+        "@graph": [
+            {
+                "@type": "SportsClub",
+                "@id": "https://c-e-fismes.github.io/v2/#club",
+                "name": "Cercle d'Échecs de Fismes",
+                "url": "https://c-e-fismes.github.io/v2/",
+                "sport": "Chess",
+                "logo": "https://c-e-fismes.github.io/v2/assets/brand/logo-or.png",
+                "image": "https://c-e-fismes.github.io/v2/assets/brand/og-image.png",
+                "email": "cercle.echecs.fismes@gmail.com",
+                "telephone": "+33627150251",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Route nationale (ancien camping)",
+                    "postalCode": "51170",
+                    "addressLocality": "Fismes",
+                    "addressCountry": "FR"
+                },
+                "sameAs": ["https://echecs.asso.fr/FicheClub.aspx?Ref=3111"]
+            },
+            {
+                "@type": "WebSite",
+                "@id": "https://c-e-fismes.github.io/v2/#website",
+                "url": "https://c-e-fismes.github.io/v2/",
+                "name": "Cercle d'Échecs de Fismes",
+                "inLanguage": "fr-FR",
+                "publisher": { "@id": "https://c-e-fismes.github.io/v2/#club" }
+            }
+        ]
     }
     </script>
 
@@ -66,7 +92,6 @@
         <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
         <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
         <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
-        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
         <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
@@ -75,7 +100,6 @@
         <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
         <symbol id="i-trend" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
         <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
-        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
         <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
         <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
@@ -83,7 +107,6 @@
         <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
         <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
-        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
     </svg>
 
     <a href="#main" class="skip-link">Aller au contenu</a>
@@ -99,16 +122,13 @@
                 <img id="clubLogo" class="brand-logo" src="assets/brand/logo-or.svg" alt="" width="40" height="47">
                 <span class="brand-name">Cercle d'Échecs <span>de Fismes</span></span>
             </a>
-            <button type="button" id="themeToggle" class="theme-toggle" aria-label="Activer le thème sombre" aria-pressed="false" title="Changer de thème">
-                <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-            </button>
             <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">
                 <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg>
             </button>
             <nav id="mainNav" class="mainnav" aria-label="Navigation principale">
                 <a href="#accueil" data-section="accueil" id="btn-accueil" class="active" aria-current="page" aria-controls="accueil">Accueil</a>
-                <a href="#agenda" data-section="agenda" id="btn-agenda" aria-controls="agenda">Agenda</a>
                 <a href="#leclub" data-section="leclub" id="btn-leclub" aria-controls="leclub">Le club</a>
+                <a href="#agenda" data-section="agenda" id="btn-agenda" aria-controls="agenda">Agenda</a>
                 <a href="#adherents" data-section="adherents" id="btn-adherents" aria-controls="adherents">Adhérents</a>
                 <a href="#contact" data-section="contact" id="btn-contact" aria-controls="contact">Contact</a>
                 <a href="#rejoindre" data-section="rejoindre" id="btn-rejoindre" class="nav-cta" aria-controls="rejoindre">Nous rejoindre</a>
@@ -130,7 +150,7 @@
                 </div>
                 <div class="hero-visual">
                     <img class="hero-logo" src="assets/brand/logo-or.svg" alt="Logo du Cercle d'Échecs de Fismes" width="130" height="153">
-                    <p class="hero-tagline">Passion, Stratégie et Convivialité</p>
+                    <p class="hero-tagline">Passion, Stratégie<br>et Convivialité</p>
                 </div>
                 <div class="hero-foot">
                     <div class="hero-box hero-social">
@@ -180,12 +200,12 @@
                     <div class="card duo-card">
                         <p class="muted stats-intro">Un aperçu en temps réel de notre communauté et de notre dynamique sportive :</p>
                         <div class="stats-grid">
-                    <div class="stat-tile"><span class="stat-num accent-bold" id="stat-adherents-creation">419</span><span class="stat-label">Adhérents depuis la création</span></div>
+                    <div class="stat-tile"><span class="stat-num accent-bold" id="stat-adherents-creation">–</span><span class="stat-label">Adhérents depuis la création</span></div>
                     <div class="stat-tile"><span id="stat-total-membres" class="stat-num accent-bold">-</span><span class="stat-label">Membres actuellement</span></div>
                     <div class="stat-tile"><span id="stat-feminines" class="stat-num accent-bold">-</span><span class="stat-label">Part des féminines</span></div>
                     <div class="stat-tile"><span id="stat-joueurs-fide" class="stat-num accent-bold">-</span><span class="stat-label">Joueurs classés FIDE</span></div>
                     <div class="stat-tile"><span id="stat-top-elo" class="stat-num accent-bold">-</span><span class="stat-label">Top Elo actuel</span></div>
-                    <div class="stat-tile"><span id="stat-niveau-moyen" class="stat-num accent-bold">-</span><span class="stat-label">Moyenne Elo Rapide Top 5</span></div>
+                    <div class="stat-tile"><span id="stat-niveau-moyen" class="stat-num accent-bold">-</span><span class="stat-label">Moy. Top 5 Elo Rapide</span></div>
                 </div>
                     </div>
                 </section>
@@ -220,9 +240,9 @@
             <div class="block partners-strip">
                 <h2 class="strip-title">Ils nous soutiennent</h2>
                 <div class="strip-logos">
-                    <a href="https://ca-nordest.com/" target="_blank" rel="noopener noreferrer" title="Crédit Agricole Nord Est"><img src="images/partenaires/credit-agricole.png" alt="Logo Crédit Agricole Nord Est" loading="lazy"></a>
-                    <a href="https://aisne-batiment.fr/" target="_blank" rel="noopener noreferrer" title="Aisne Bâtiment"><img src="images/partenaires/aisne-batiment.png" alt="Logo Aisne Bâtiment" loading="lazy"></a>
-                    <a href="https://www.fismes.fr/" target="_blank" rel="noopener noreferrer" title="Ville de Fismes"><img src="images/partenaires/ville-fismes.png" alt="Logo Ville de Fismes" loading="lazy"></a>
+                    <a href="https://ca-nordest.com/" target="_blank" rel="noopener noreferrer" title="Crédit Agricole Nord Est"><img width="500" height="500" src="images/partenaires/credit-agricole.png" alt="Logo Crédit Agricole Nord Est" loading="lazy"></a>
+                    <a href="https://aisne-batiment.fr/" target="_blank" rel="noopener noreferrer" title="Aisne Bâtiment"><img width="510" height="105" src="images/partenaires/aisne-batiment.png" alt="Logo Aisne Bâtiment" loading="lazy"></a>
+                    <a href="https://www.fismes.fr/" target="_blank" rel="noopener noreferrer" title="Ville de Fismes"><img width="500" height="252" src="images/partenaires/ville-fismes.png" alt="Logo Ville de Fismes" loading="lazy"></a>
                 </div>
             </div>
         </section>
@@ -336,7 +356,7 @@
                         <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Pédagogie &amp; Bienfaits</span>
                         <p class="page-lead">Souvent qualifié de "gymnastique de l'esprit", le jeu d'échecs est une discipline complète qui séduit de plus en plus de parents et d'éducateurs. Découvrez pourquoi les échecs sont extraordinaires pour le développement des enfants et des adolescents.</p>
                     </div>
-                    <img src="images/jeunes-joueurs.jpg" alt="Jeunes joueurs d'échecs" loading="lazy" class="why-img" data-hide-on-error>
+                    <img width="1408" height="768" src="images/jeunes-joueurs.jpg" alt="Jeunes joueurs d'échecs" loading="lazy" class="why-img" data-hide-on-error>
                 </div>
                 <div class="card card-spaced">
                     <h3 class="section-title-reset"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Ce que la pratique des échecs apporte aux jeunes</h3>
@@ -435,8 +455,11 @@
         <section id="agenda" class="section" tabindex="-1">
             <div class="events-main-grid">
                 <div>
-                    <div class="panel events-header-flex">
-                        <h2 class="events-title-margin">Calendrier &amp; Événements</h2>
+                    <div class="page-head events-header-flex">
+                        <div>
+                            <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Agenda</span>
+                            <h2 class="page-title">Calendrier &amp; Événements</h2>
+                        </div>
                         <div class="events-filter-flex">
                             <div>
                                 <label for="yearSelect" class="year-label">Filtrer par année :</label>
@@ -458,6 +481,7 @@
                 </div>
 
                 <aside class="card calendar-card-sidebar" id="calendarCard" aria-label="Calendrier des événements">
+                    <button type="button" id="calendarDrawerClose" class="calendar-drawer-close" aria-label="Fermer le calendrier">×</button>
                     <div class="calendar-header">
                         <button type="button" id="calendarPrev" aria-label="Mois précédent" class="calendar-nav-btn">‹</button>
                         <h3 id="calendarMonthYear" class="calendar-month-title" aria-live="polite">-</h3>
@@ -506,10 +530,10 @@
                     <p>Suivez les aventures du club au quotidien sur nos réseaux officiels :</p>
                     <div class="social-container">
                         <a href="https://www.facebook.com/p/Cercle-dEchecs-de-Fismes-61559241561957/" target="_blank" rel="noopener noreferrer" class="link-social-only" title="Suivez-nous sur Facebook">
-                            <img src="assets/brand/logo-facebook.png" alt="Facebook du Club" class="social-logo-img" loading="lazy">
+                            <img width="1500" height="1500" src="assets/brand/logo-facebook.png" alt="Facebook du Club" class="social-logo-img" loading="lazy">
                         </a>
                         <a href="https://www.instagram.com/grandestechecs/" target="_blank" rel="noopener noreferrer" class="link-social-only" title="Suivez-nous sur Instagram">
-                            <img src="assets/brand/logo-instagram.png" alt="Instagram du Club" class="social-logo-img" loading="lazy">
+                            <img width="1500" height="1500" src="assets/brand/logo-instagram.png" alt="Instagram du Club" class="social-logo-img" loading="lazy">
                         </a>
                     </div>
                     <p class="gazette-title-margin"><strong>La Gazette du Cavalier Jaune (PDF) :</strong></p>
@@ -523,35 +547,61 @@
                     </div>
                 </div>
 
-                                <div class="card">
-                    <h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Nos Partenaires</h3>
-                    <p>Un grand merci à nos partenaires institutionnels et privés qui soutiennent le développement de nos jeunes talents et la vie de notre association :</p>
-                    <div class="partners-grid">
-                        <a href="https://ca-nordest.com/" target="_blank" rel="noopener noreferrer" class="partner-card" title="Visiter le site du Crédit Agricole Nord Est">
-                            <div class="partner-logo-container">
-                                <img src="images/partenaires/credit-agricole.png" alt="Logo Crédit Agricole Nord Est" loading="lazy" >
-                            </div>
-                            <span class="partner-name">Crédit Agricole Nord Est</span>
-                        </a>
-                        <a href="https://aisne-batiment.fr/" target="_blank" rel="noopener noreferrer" class="partner-card" title="Visiter le site d'Aisne Bâtiment">
-                            <div class="partner-logo-container">
-                                <img src="images/partenaires/aisne-batiment.png" alt="Logo Aisne Bâtiment" loading="lazy" >
-                            </div>
-                            <span class="partner-name">Aisne Bâtiment</span>
-                        </a>
-                        <a href="https://www.fismes.fr/" target="_blank" rel="noopener noreferrer" class="partner-card" title="Visiter le site officiel de la Ville de Fismes">
-                            <div class="partner-logo-container">
-                                <img src="images/partenaires/ville-fismes.png" alt="Logo Ville de Fismes" loading="lazy" >
-                            </div>
-                            <span class="partner-name">Ville de Fismes</span>
-                        </a>
+                                <div class="card" id="boutique">
+                    <h3><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> La Boutique du Club</h3>
+                    <p>Produits dérivés disponibles à l'achat directement au club (pas de vente en ligne) :</p>
+                    <ul>
+                        <li><strong>Polo brodé du club :</strong> 25 €</li>
+                        <li><strong>Jeu d'échecs complet (homologué FIDE) :</strong> 15 €</li>
+                        <li><strong>Pendule électronique DGT :</strong> 40 €</li>
+                    </ul>
+                    <p><i>Pour réserver un article, adressez-vous directement au bureau lors des séances.</i></p>
+                    <div class="polo-img-container">
+                        <button type="button" class="polo-btn" data-zoom="images/polo.png" data-zoom-alt="Polo officiel du club d'échecs" title="Cliquez pour agrandir l'image" aria-label="Agrandir l'image du polo">
+                            <img width="480" height="600" src="images/polo.png" alt="Polo officiel du club d'échecs" loading="lazy" class="polo-img">
+                        </button>
                     </div>
-                    <div class="partner-footer-box">
-                        <p class="partner-footer-text">
-                            Vous souhaitez devenir partenaire ou sponsor du club ?
-                            <a href="#contact" data-goto="contact" class="partner-contact-link">Contactez notre bureau !</a>
-                        </p>
-                    </div>
+                </div>
+            </div>
+            <div id="partenaires" class="card card-spaced">
+                <h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Nos Partenaires</h3>
+                <p>Un grand merci à nos partenaires institutionnels et privés qui soutiennent le développement de nos jeunes talents et la vie de notre association :</p>
+                <div class="partners-grid">
+                    <a href="https://ca-nordest.com/" target="_blank" rel="noopener noreferrer" class="partner-card" title="Visiter le site du Crédit Agricole Nord Est">
+                        <div class="partner-logo-container">
+                            <img width="500" height="500" src="images/partenaires/credit-agricole.png" alt="Logo Crédit Agricole Nord Est" loading="lazy" >
+                        </div>
+                        <span class="partner-name">Crédit Agricole Nord Est</span>
+                    </a>
+                    <a href="https://aisne-batiment.fr/" target="_blank" rel="noopener noreferrer" class="partner-card" title="Visiter le site d'Aisne Bâtiment">
+                        <div class="partner-logo-container">
+                            <img width="510" height="105" src="images/partenaires/aisne-batiment.png" alt="Logo Aisne Bâtiment" loading="lazy" >
+                        </div>
+                        <span class="partner-name">Aisne Bâtiment</span>
+                    </a>
+                    <a href="https://www.fismes.fr/" target="_blank" rel="noopener noreferrer" class="partner-card" title="Visiter le site officiel de la Ville de Fismes">
+                        <div class="partner-logo-container">
+                            <img width="500" height="252" src="images/partenaires/ville-fismes.png" alt="Logo Ville de Fismes" loading="lazy" >
+                        </div>
+                        <span class="partner-name">Ville de Fismes</span>
+                    </a>
+                    <a href="mailto:cercle.echecs.fismes@gmail.com?subject=Demande%20de%20partenariat%20-%20Cercle%20d%27%C3%89checs%20de%20Fismes" class="partner-card partner-card--join" title="Devenir partenaire du club">
+                        <span class="partner-join-plus" aria-hidden="true">+</span>
+                        <span class="partner-name">Votre logo ici ?</span>
+                        <span class="partner-join-hint">Rejoignez-nous</span>
+                    </a>
+                </div>
+                <div class="partner-cta">
+                    <h4>Devenir partenaire</h4>
+                    <p class="partner-cta-lead">Soutenez le club et accompagnez la formation des jeunes joueurs de Fismes.</p>
+                    <ul class="partner-benefits">
+                        <li>Votre logo sur le site, avec un lien vers votre structure</li>
+                        <li>Une présence sur nos publications et nos supports</li>
+                        <li>Une présence sur les polos et t-shirts du club</li>
+                        <li>Une invitation à nos événements</li>
+                    </ul>
+                    <a class="btn btn-dark" href="mailto:cercle.echecs.fismes@gmail.com?subject=Demande%20de%20partenariat%20-%20Cercle%20d%27%C3%89checs%20de%20Fismes">Demander un partenariat</a>
+                    <p class="partner-cta-mail">ou écrivez à <a href="mailto:cercle.echecs.fismes@gmail.com">cercle.echecs.fismes@gmail.com</a></p>
                 </div>
             </div>
             <div id="galerie" class="anchor"></div>
@@ -573,7 +623,7 @@
         <section id="adherents" class="section" tabindex="-1">
             <div class="page-head">
                 <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg> Adhérents</span>
-                <h2 class="page-title">Classement, documents et boutique</h2>
+                <h2 class="page-title">Classement et documents</h2>
             </div>
             <div class="card">
                 <h2>Classement et Profils des Joueurs</h2>
@@ -608,12 +658,11 @@
             <div class="two-col">
                                 <div class="card" id="documentsCard">
                     <h3><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Documents &amp; Ressources</h3>
-                    <p>Téléchargez les documents officiels du club :</p>
-                    <ul id="documentsStatic">
-                        <li><a href="#" target="_blank" rel="noopener noreferrer">Compte-rendu de l'AG 2025.pdf</a></li>
-                        <li><a href="#" target="_blank" rel="noopener noreferrer">Fiche d'inscription 2026-2027.pdf</a></li>
-                        <li><a href="#" target="_blank" rel="noopener noreferrer">Règlement intérieur du club.pdf</a></li>
-                    </ul>
+                    <p>Retrouvez les documents officiels du club (compte-rendu d'AG, fiche d'inscription, règlement intérieur...) :</p>
+                    <p id="documentsStatic" class="doc-fallback">
+                        La liste en ligne est momentanément indisponible.
+                        <a href="mailto:cercle.echecs.fismes@gmail.com?subject=Demande%20de%20documents%20du%20club">Demandez les documents par e-mail</a>.
+                    </p>
 
                     <!-- Explorateur de documents (affiché lorsque le service de fichiers répond) -->
                     <div id="documentsApp" class="documents-app" hidden>
@@ -629,22 +678,6 @@
                         <div class="doc-more">
                             <button type="button" id="docMore" class="btn btn-small" hidden>Afficher plus de documents</button>
                         </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <h3><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> La Boutique du Club</h3>
-                    <p>Produits dérivés disponibles à l'achat directement au club (pas de vente en ligne) :</p>
-                    <ul>
-                        <li><strong>Polo brodé du club :</strong> 25 €</li>
-                        <li><strong>Jeu d'échecs complet (homologué FIDE) :</strong> 15 €</li>
-                        <li><strong>Pendule électronique DGT :</strong> 40 €</li>
-                    </ul>
-                    <p><i>Pour réserver un article, adressez-vous directement au bureau lors des séances.</i></p>
-                    <div class="polo-img-container">
-                        <button type="button" class="polo-btn" data-zoom="images/polo.png" data-zoom-alt="Polo officiel du club d'échecs" title="Cliquez pour agrandir l'image" aria-label="Agrandir l'image du polo">
-                            <img src="images/polo.png" alt="Polo officiel du club d'échecs" loading="lazy" class="polo-img">
-                        </button>
                     </div>
                 </div>
 
@@ -688,7 +721,7 @@
         <section id="mentions-legales" class="section" tabindex="-1">
             <div class="page-head">
                 <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Informations légales</span>
-                <h1 class="page-title">Mentions légales &amp; RGPD</h1>
+                <h2 class="page-title">Mentions légales &amp; RGPD</h2>
                 <p class="page-lead">Informations relatives à l'éditeur du site, à son hébergement et au traitement des données personnelles.</p>
             </div>
             <div class="card legal-section">
@@ -780,6 +813,13 @@
             <button type="button" class="btn modal-close-action-btn" data-close-modal>Fermer</button>
         </div>
     </div>
+
+    <!-- PANNEAU CALENDRIER (PETITS ÉCRANS) : VOILE + ONGLET LATÉRAL -->
+    <div id="calendarDrawerOverlay" class="calendar-drawer-overlay" aria-hidden="true"></div>
+    <button type="button" id="calendarDrawerTab" class="calendar-drawer-tab" aria-label="Ouvrir le calendrier" aria-controls="calendarCard" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span class="tab-label">Calendrier</span>
+    </button>
 
 </body>
 </html>
